@@ -45,6 +45,16 @@ export class RageClickFixer {
     if (!this.started) return;
     this.started = false;
     document.removeEventListener("click", this.handleClick, true);
+    this.clicks = [];
+    this.overlayApi?.root.remove();
+    this.overlayApi?.style.remove();
+    this.overlayApi = null;
+    if (this.helperEl) {
+      clearTimeout(this.helperEl._rcfTimeout);
+      this.helperEl._rcfStyle?.remove();
+      this.helperEl.remove();
+      this.helperEl = null;
+    }
   }
 
   handleClick(event) {
@@ -79,7 +89,7 @@ export class RageClickFixer {
     const payload = createExportPayload({
       type: "rage-click",
       reason: classification.reason,
-      clickCount: this.clicks.length,
+      clickCount: cluster.count,
       target,
       nearestWorking
     });

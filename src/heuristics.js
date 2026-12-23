@@ -40,6 +40,7 @@ export function createHelper() {
   `;
 
   document.head.appendChild(style);
+  el._rcfStyle = style;
   return el;
 }
 

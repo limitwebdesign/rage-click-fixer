@@ -19,8 +19,8 @@
   },
   "scripts": {
     "start": "python -m http.server 8080",
-    "build": "echo \"Static package ready\"",
-    "test": "echo \"No tests yet\""
+    "build": "node build.mjs",
+    "test": "node --test"
   },
   "keywords": [
     "rage-click",

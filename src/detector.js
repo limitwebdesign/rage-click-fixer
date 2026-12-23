@@ -1,13 +1,16 @@
 
 export function detectCluster(clicks, threshold, radius) {
-  if (clicks.length < threshold) {
+  if (!Number.isInteger(threshold) || threshold < 1 || clicks.length < threshold) {
     return { triggered: false };
   }
 
   const recent = clicks.slice(-threshold);
   const first = recent[0];
-  const last = recent[recent.length - 1];
-  const distance = Math.hypot(first.x - last.x, first.y - last.y);
+  // Returning to the starting point must not hide an intervening excursion.
+  let distance = 0;
+  for (const point of recent) {
+    distance = Math.max(distance, Math.hypot(first.x - point.x, first.y - point.y));
+  }
 
   return {
     triggered: distance <= radius,
